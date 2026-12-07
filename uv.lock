@@ -680,21 +680,26 @@ wheels = [
 
 [[package]]
 name = "rerun-sdk"
-version = "0.23.1"
+version = "0.45.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "numpy" },
     { name = "pillow" },
+    { name = "psutil" },
     { name = "pyarrow" },
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dd/6e/a125f4fe2de3269f443b7cb65d465ffd37a836a2dac7e4318e21239d78c8/rerun_sdk-0.23.1-cp39-abi3-macosx_10_12_x86_64.whl", hash = "sha256:fe06d21cfcf4d84a9396f421d4779efabec7e9674d232a2c552c8a91d871c375", size = 66094053, upload-time = "2025-04-25T13:15:48.669Z" },
-    { url = "https://files.pythonhosted.org/packages/55/f6/b6d13322b05dc77bd9a0127e98155c2b7ee987a236fd4d331eed2e547a90/rerun_sdk-0.23.1-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:823ae87bfa644e06fb70bada08a83690dd23d9824a013947f80a22c6731bdc0d", size = 62047843, upload-time = "2025-04-25T13:15:54.48Z" },
-    { url = "https://files.pythonhosted.org/packages/a5/7f/6a7422cb727e14a65b55b0089988eeea8d0532c429397a863e6ba395554a/rerun_sdk-0.23.1-cp39-abi3-manylinux_2_31_aarch64.whl", hash = "sha256:dc5129f8744f71249bf45558c853422c51ef39b6b5eea0ea1f602c6049ce732f", size = 68214509, upload-time = "2025-04-25T13:15:59.339Z" },
-    { url = "https://files.pythonhosted.org/packages/4f/86/3aee9eadbfe55188a2c7d739378545b4319772a4d3b165e8d3fc598fa630/rerun_sdk-0.23.1-cp39-abi3-manylinux_2_31_x86_64.whl", hash = "sha256:ee0d0e17df0e08be13b77cc74884c5d8ba8edb39b6f5a60dc2429d39033d90f6", size = 71442196, upload-time = "2025-04-25T13:16:04.405Z" },
-    { url = "https://files.pythonhosted.org/packages/a7/ba/028bd382e2ae21e6643cec25f423285dbc6b328ce56d55727b4101ef9443/rerun_sdk-0.23.1-cp39-abi3-win_amd64.whl", hash = "sha256:d4273db55b56310b053a2de6bf5927a8692cf65f4d234c6e6928fb24ed8a960d", size = 57583198, upload-time = "2025-04-25T13:16:08.905Z" },
+    { url = "https://files.pythonhosted.org/packages/95/26/21008e3e481119631021e023b6ddbdfda74126a8a83ac2397f133b953463/rerun_sdk-0.45.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:703b76cb50d8a27c3fd07e01a3bb5a078211618c93505122f27e7493ca46b788", size = 164281842, upload-time = "2026-12-03T14:24:25.883Z" },
+    { url = "https://files.pythonhosted.org/packages/01/6f/048c28c700df406fdcd5a18cbf4cdccd54750266b76f72c03f8bb0d0fe01/rerun_sdk-0.45.0-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:d16888bdbb2de74d7da0cb9a149d30d8db6a5c5da30ddbdd0c68be57747b3a3a", size = 177894929, upload-time = "2026-12-03T14:24:34.972Z" },
+    { url = "https://files.pythonhosted.org/packages/14/32/0bc97394697614982bc2e05bda655f58c20a1b5292d792058bd59c9bc659/rerun_sdk-0.45.0-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:23b7aadb5e1a926fb5b5947f613a55a64b29bffb77bc7404b77e96905a62087e", size = 182619844, upload-time = "2026-12-03T14:24:42.266Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/3b/c84ef88fd585bbe61ddb6689256e28d30aaec6cd29318c8572c38c7a8a3d/rerun_sdk-0.45.0-cp311-abi3-win_amd64.whl", hash = "sha256:24f02de62cae30fcc8f57a1a4e510b28d691078ac3d9ae43c0f4ac649f7b55af", size = 159352954, upload-time = "2026-12-03T14:24:49.666Z" },
+]
+
+[package.optional-dependencies]
+numpy1 = [
+    { name = "pyarrow" },
 ]
 
 [[package]]
@@ -837,9 +842,8 @@ dependencies = [
 
 [package.dev-dependencies]
 detect = [
-    { name = "pyarrow" },
     { name = "pycocotools" },
-    { name = "rerun-sdk" },
+    { name = "rerun-sdk", extra = ["numpy1"] },
     { name = "setuptools" },
     { name = "torch" },
     { name = "torchvision" },
@@ -864,9 +868,8 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 detect = [
-    { name = "pyarrow", specifier = "<26" },
     { name = "pycocotools", specifier = ">=2.0.11" },
-    { name = "rerun-sdk", specifier = ">=0.23.1,<0.24" },
+    { name = "rerun-sdk", extras = ["numpy1"], specifier = ">=0.45" },
     { name = "setuptools", specifier = "<80" },
     { name = "torch", specifier = "==2.10.*", index = "https://download.pytorch.org/whl/cu128" },
     { name = "torchvision", index = "https://download.pytorch.org/whl/cu128" },
